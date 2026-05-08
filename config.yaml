@@ -1,0 +1,21 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies:
+  - name: "我的节点"
+    type: ss
+    server: 1.1.1.1
+    port: 443
+    cipher: aes-256-gcm
+    password: 123456
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - 我的节点
+
+rules:
+  - MATCH,节点选择
